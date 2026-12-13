@@ -1,0 +1,235 @@
+PS C:\WINDOWS\system32> Expand-Archive "$HOME\Downloads\webhook-two-path.zip" -DestinationPath C:\projetos -Force
+>> cd C:\projetos\webhook-two-path
+>> dir
+
+
+    Diretório: C:\projetos\webhook-two-path
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/12/2026     02:10                crm
+d-----        12/12/2026     02:10                experiment
+d-----        12/12/2026     02:10                provider
+-a----        12/12/2026     01:45             31 .gitignore
+-a----        12/12/2026     01:45           1945 demo.sh
+-a----        12/12/2026     01:40           1308 docker-compose.yml
+-a----        12/12/2026     01:44           3060 README.md
+
+
+PS C:\projetos\webhook-two-path> docker compose up -d --build
+>> docker compose ps
+[+] up 10/10
+ ✔ Image redis:7-alpine Pulled                                                 5.6s
+[+] Building 41.5s (20/20) FINISHED
+ => [internal] load local bake definitions                                    0.1s
+ => => reading from stdin 1.00kB                                              0.1s
+ => [crm internal] load build definition from Dockerfile                      0.1s
+ => => transferring dockerfile: 200B                                          0.0s
+ => [provider internal] load build definition from Dockerfile                 0.1s
+ => => transferring dockerfile: 200B                                          0.0s
+ => [crm internal] load metadata for docker.io/library/python:3.12-slim       0.1s
+ => [crm internal] load .dockerignore                                         0.1s
+ => => transferring context: 2B                                               0.0s
+ => [provider internal] load .dockerignore                                    0.1s
+ => => transferring context: 2B                                               0.0s
+ => [provider 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d3  0.2s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a35  0.1s
+ => [crm internal] load build context                                         0.1s
+ => => transferring context: 11.40kB                                          0.0s
+ => [provider internal] load build context                                    0.1s
+ => => transferring context: 4.69kB                                           0.0s
+ => [provider 2/5] WORKDIR /app                                               1.7s
+ => [crm 3/5] COPY requirements.txt .                                         0.4s
+ => [provider 3/5] COPY requirements.txt .                                    0.4s
+ => [provider 4/5] RUN pip install --no-cache-dir -r requirements.txt        20.0s
+ => [crm 4/5] RUN pip install --no-cache-dir -r requirements.txt             25.2s
+ => [provider 5/5] COPY app.py .                                              1.5s
+ => [provider] exporting to image                                            13.0s
+ => => exporting layers                                                       8.0s
+ => => exporting manifest sha256:ba2121617a6e37c0e474155489b6f79b6b67985b3c2  0.3s
+ => => exporting config sha256:fb3442771a4f703910eeda4d71d3d1f673ff3c9bf7776  0.2s
+ => => exporting attestation manifest sha256:5610a67c06bb2b45da5a149d22782e5  1.1s
+ => => exporting manifest list sha256:d8c636ed941ac3e5aea7f348476a367c313e9c  0.3s
+ => => naming to docker.io/library/webhook-two-path-provider:latest           0.1s
+ => => unpacking to docker.io/library/webhook-two-path-provider:latest        2.5s
+ => [crm 5/5] COPY app.py .                                                   1.7s
+ => [crm] exporting to image                                                  9.5s
+ => => exporting layers                                                       5.1s
+ => => exporting manifest sha256:93f1b5261535f4cafee15d349661756c71737340be9  0.1s
+ => => exporting config sha256:f47c3d620043b6a1f0c9bc5840409337f3de98d97eda1  0.2s
+ => => exporting attestation manifest sha256:0e5b5e756a0213f3c650f1adbf758c8  0.2s
+ => => exporting manifest list sha256:fa91e04e6de3c8d6046a6cbc560f321611980c  0.1s
+ => => naming to docker.io/library/webhook-two-path-crm:latest                0.0s
+ => => unpacking to docker.io/library/webhook-two-path-crm:latest             3.4s
+ => [provider] resolving provenance for metadata file                         0.0s
+ => [crm] resolving provenance for metadata file                              0.1s
+[+] up 17/17
+ ✔ Image redis:7-alpine             Pulled                                     5.6s
+ ✔ Image webhook-two-path-crm       Built                                     41.9s
+ ✔ Image webhook-two-path-provider  Built                                     42.0s
+ ✔ Volume webhook-two-path_crm-data Created                                    0.0s
+ ✔ Network webhook-two-path_default Created                                    0.1s
+ ✔ Container wh-redis               Started                                    1.8s
+ ✔ Container wh-provider            Started                                    1.2s
+ ✔ Container wh-crm                 Started                                    1.7s
+NAME          IMAGE                       COMMAND                  SERVICE    CREATED         STATUS         PORTS
+wh-crm        webhook-two-path-crm        "python app.py"          crm        4 seconds ago   Up 2 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+wh-provider   webhook-two-path-provider   "python app.py"          provider   4 seconds ago   Up 3 seconds   0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+wh-redis      redis:7-alpine              "docker-entrypoint.s…"   redis      4 seconds ago   Up 2 seconds   6379/tcp
+PS C:\projetos\webhook-two-path> Invoke-RestMethod -Method Post -Uri http://localhost:5000/send -ContentType "application/json" -Body '{"to":"+5583999990000","body":"oi"}'
+>> Start-Sleep 3
+>> Invoke-RestMethod http://localhost:5000/messages | Format-Table message_sid, status, source
+
+sid                        status
+---                        ------
+SM590b292b57d14f04b78beff2 queued
+
+
+
+message_sid                status    source
+-----------                ------    ------
+SM590b292b57d14f04b78beff2 delivered webhook
+
+
+PS C:\projetos\webhook-two-path> Invoke-RestMethod -Method Post -Uri http://localhost:5000/send -ContentType "application/json" -Body '{"to":"+5583999990000","body":"oi"}'
+>> Start-Sleep 3
+>> Invoke-RestMethod http://localhost:5000/messages | Format-Table message_sid, status, source
+
+sid                        status
+---                        ------
+SMda0eecd246ff479d99b5340e queued
+
+
+
+message_sid                status    source
+-----------                ------    ------
+SMda0eecd246ff479d99b5340e delivered webhook
+SM590b292b57d14f04b78beff2 delivered webhook
+
+
+PS C:\projetos\webhook-two-path> Invoke-RestMethod -Method Post -Uri http://localhost:5000/send -ContentType "application/json" -Body '{"to":"+5583999990000","body":"oi"}'
+>> Start-Sleep 3
+>> Invoke-RestMethod http://localhost:5000/messages | Format-Table message_sid, status, source
+
+sid                        status
+---                        ------
+SM624bcfe7556546259a623b44 queued
+
+
+
+message_sid                status    source
+-----------                ------    ------
+SM624bcfe7556546259a623b44 sent      webhook
+SMda0eecd246ff479d99b5340e delivered webhook
+SM590b292b57d14f04b78beff2 delivered webhook
+
+
+PS C:\projetos\webhook-two-path> py -m venv .venv
+>> .\.venv\Scripts\Activate.ps1
+>> pip install -r experiment\requirements.txt
+>> python experiment\run_experiment.py
+Collecting requests==2.* (from -r experiment\requirements.txt (line 1))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting matplotlib==3.* (from -r experiment\requirements.txt (line 2))
+  Downloading matplotlib-3.11.2-cp315-cp315-win_amd64.whl.metadata (80 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.*->-r experiment\requirements.txt (line 1))
+  Downloading charset_normalizer-3.5.3-cp315-cp315-win_amd64.whl.metadata (44 kB)
+Collecting idna<4,>=2.5 (from requests==2.*->-r experiment\requirements.txt (line 1))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests==2.*->-r experiment\requirements.txt (line 1))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests==2.*->-r experiment\requirements.txt (line 1))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading contourpy-1.4.0-cp315-cp315-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading fonttools-4.69.1-cp315-cp315-win_amd64.whl.metadata (150 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading kiwisolver-1.5.1-cp315-cp315-win_amd64.whl.metadata (5.2 kB)
+Collecting numpy>=1.25 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading numpy-2.5.5-cp315-cp315-win_amd64.whl.metadata (6.6 kB)
+Collecting packaging>=20.0 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading pillow-13.0.0-cp315-cp315-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.*->-r experiment\requirements.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading matplotlib-3.11.2-cp315-cp315-win_amd64.whl (9.5 MB)
+   ---------------------------------------- 9.5/9.5 MB 19.9 MB/s  0:00:00
+Downloading charset_normalizer-3.5.3-cp315-cp315-win_amd64.whl (218 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading contourpy-1.4.0-cp315-cp315-win_amd64.whl (240 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp315-cp315-win_amd64.whl (3.0 MB)
+   ---------------------------------------- 3.0/3.0 MB 12.1 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp315-cp315-win_amd64.whl (72 kB)
+Downloading numpy-2.5.5-cp315-cp315-win_amd64.whl (12.7 MB)
+   ---------------------------------------- 12.7/12.7 MB 36.5 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp315-cp315-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 33.6 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: urllib3, tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, idna, fonttools, cycler, charset_normalizer, certifi, requests, python-dateutil, contourpy, matplotlib
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 idna-3.22 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.5.5 packaging-26.4 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 requests-2.34.2 tzdata-2026.6 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+== E1: webhook-only x dois caminhos ==
+  perda= 0%  webhook-only   desatualizadas=  0/100 (0.0%)  convergência=2.67s  regressões bloqueadas=8
+  perda= 0%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=1.58s  regressões bloqueadas=16
+  perda=10%  webhook-only   desatualizadas=  6/100 (6.0%)  convergência=não convergiu  regressões bloqueadas=16
+  perda=10%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=1.58s  regressões bloqueadas=10
+  perda=30%  webhook-only   desatualizadas= 30/100 (30.0%)  convergência=não convergiu  regressões bloqueadas=10
+  perda=30%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=2.6s  regressões bloqueadas=7
+  perda=50%  webhook-only   desatualizadas= 49/100 (49.0%)  convergência=não convergiu  regressões bloqueadas=3
+  perda=50%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=4.14s  regressões bloqueadas=2
+== E2: segurança ==
+   {'forjado': 403, 'conta_errada': 400, 'valido': 202}
+== E3: callback fora de ordem ==
+   {'antes': 'delivered', 'callback_atrasado': 'sent', 'depois': 'delivered', 'regrediu': False}
+== E4: falha transitória no banco (30%) ==
+  webhook-only   retries=110  descartados=35  desatualizadas=12
+  dois caminhos  retries=121  descartados=44  desatualizadas=0
+== E5: monitoramento ==
+   {'alertas': 2, 'exemplo': 'ALERTA: 11s sem sincronizar status (10 mensagens pendentes)'}
+Resultados salvos em C:\projetos\webhook-two-path\experiment\results
+(.venv) PS C:\projetos\webhook-two-path>
+(.venv) PS C:\projetos\webhook-two-path>
+(.venv) PS C:\projetos\webhook-two-path>
+(.venv) PS C:\projetos\webhook-two-path>
+(.venv) PS C:\projetos\webhook-two-path>
+(.venv) PS C:\projetos\webhook-two-path> Get-Content experiment\results\RESULTADOS.md
+>> start experiment\results\e1_stale.png
+>> start experiment\results\e1_convergence.png
+# Resultados do experimento
+
+| Perda de webhooks | Arquitetura | Desatualizadas | ConvergÃªncia | RegressÃµes bloqueadas | CorreÃ§Ãµes pelo polling |
+|---|---|---|---|---|---|
+| 0% | SÃ³ webhook | 0/100 (0.0%) | 2.67 s | 8 | 0 |
+| 0% | Dois caminhos | 0/100 (0.0%) | 1.58 s | 16 | 14 |
+| 10% | SÃ³ webhook | 6/100 (6.0%) | nÃ£o convergiu | 16 | 0 |
+| 10% | Dois caminhos | 0/100 (0.0%) | 1.58 s | 10 | 25 |
+| 30% | SÃ³ webhook | 30/100 (30.0%) | nÃ£o convergiu | 10 | 0 |
+| 30% | Dois caminhos | 0/100 (0.0%) | 2.6 s | 7 | 27 |
+| 50% | SÃ³ webhook | 49/100 (49.0%) | nÃ£o convergiu | 3 | 0 |
+| 50% | Dois caminhos | 0/100 (0.0%) | 4.14 s | 2 | 44 |
+
+**E2 SeguranÃ§a:** {'forjado': 403, 'conta_errada': 400, 'valido': 202}
+
+**E3 Fora de ordem:** {'antes': 'delivered', 'callback_atrasado': 'sent', 'depois': 'delivered', 'regrediu': False}
+
+**E4 Falha no banco (30%, 1 retry):** sÃ³ webhook: 35 eventos descartados, 12 desatualizadas; dois caminhos: 44 eventos descartados, 0 desatualizadas
+
+**E5 Monitoramento:** {'alertas': 2, 'exemplo': 'ALERTA: 11s sem sincronizar status (10 mensagens pendentes)'}
