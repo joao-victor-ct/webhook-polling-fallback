@@ -1,0 +1,20 @@
+$ python3 experiment/run_experiment.py
+== E1: webhook-only x dois caminhos ==
+  perda= 0%  webhook-only   desatualizadas=  0/100 (0.0%)  convergência=0.51s  regressões bloqueadas=12
+  perda= 0%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=0.51s  regressões bloqueadas=11
+  perda=10%  webhook-only   desatualizadas= 10/100 (10.0%)  convergência=não convergiu  regressões bloqueadas=11
+  perda=10%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=1.02s  regressões bloqueadas=11
+  perda=30%  webhook-only   desatualizadas= 27/100 (27.0%)  convergência=não convergiu  regressões bloqueadas=5
+  perda=30%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=2.03s  regressões bloqueadas=11
+  perda=50%  webhook-only   desatualizadas= 44/100 (44.0%)  convergência=não convergiu  regressões bloqueadas=2
+  perda=50%  dois caminhos  desatualizadas=  0/100 (0.0%)  convergência=2.03s  regressões bloqueadas=1
+== E2: segurança ==
+   {'forjado': 403, 'conta_errada': 400, 'valido': 202}
+== E3: callback fora de ordem ==
+   {'antes': 'delivered', 'callback_atrasado': 'sent', 'depois': 'delivered', 'regrediu': False}
+== E4: falha transitória no banco (30%) ==
+  webhook-only   retries=129  descartados=37  desatualizadas=8
+  dois caminhos  retries=122  descartados=28  desatualizadas=0
+== E5: monitoramento ==
+   {'alertas': 3, 'exemplo': 'ALERTA: 11s sem sincronizar status (10 mensagens pendentes)'}
+Resultados salvos em experiment/results

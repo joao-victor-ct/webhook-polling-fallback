@@ -1,0 +1,9 @@
+perda_webhook_%,arquitetura,mensagens,desatualizadas,desatualizadas_%,convergencia_s,regressoes_bloqueadas,atualizacoes_por_polling
+0,webhook-only,100,0,0.0,0.51,12,0
+0,dois caminhos,100,0,0.0,0.51,11,0
+10,webhook-only,100,10,10.0,,11,0
+10,dois caminhos,100,0,0.0,1.02,11,14
+30,webhook-only,100,27,27.0,,5,0
+30,dois caminhos,100,0,0.0,2.03,11,36
+50,webhook-only,100,44,44.0,,2,0
+50,dois caminhos,100,0,0.0,2.03,1,46

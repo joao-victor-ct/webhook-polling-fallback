@@ -1,0 +1,658 @@
+{
+  "E1": [
+    {
+      "drop_rate": 0.0,
+      "polling": false,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 0.51,
+      "curve": [
+        [
+          0.01,
+          11
+        ],
+        [
+          0.51,
+          0
+        ],
+        [
+          1.02,
+          0
+        ],
+        [
+          1.52,
+          0
+        ],
+        [
+          2.03,
+          0
+        ],
+        [
+          2.54,
+          0
+        ],
+        [
+          3.04,
+          0
+        ],
+        [
+          3.55,
+          0
+        ],
+        [
+          4.05,
+          0
+        ],
+        [
+          4.56,
+          0
+        ],
+        [
+          5.07,
+          0
+        ],
+        [
+          5.57,
+          0
+        ],
+        [
+          6.08,
+          0
+        ],
+        [
+          6.58,
+          0
+        ],
+        [
+          7.09,
+          0
+        ],
+        [
+          7.6,
+          0
+        ],
+        [
+          8.1,
+          0
+        ],
+        [
+          8.61,
+          0
+        ],
+        [
+          9.12,
+          0
+        ],
+        [
+          9.62,
+          0
+        ],
+        [
+          10.13,
+          0
+        ],
+        [
+          10.63,
+          0
+        ],
+        [
+          11.14,
+          0
+        ],
+        [
+          11.65,
+          0
+        ]
+      ],
+      "webhooks_dropped": 0,
+      "webhooks_sent": 400,
+      "crm_metrics": {
+        "events_ignored_duplicate": 90,
+        "events_ignored_regression": 12,
+        "events_updated": 298,
+        "webhooks_received": 400
+      }
+    },
+    {
+      "drop_rate": 0.0,
+      "polling": true,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 0.51,
+      "curve": [
+        [
+          0.0,
+          8
+        ],
+        [
+          0.51,
+          0
+        ]
+      ],
+      "webhooks_dropped": 0,
+      "webhooks_sent": 400,
+      "crm_metrics": {
+        "events_ignored_duplicate": 92,
+        "events_ignored_regression": 11,
+        "events_updated": 297,
+        "poll_runs": 1,
+        "webhooks_received": 400
+      }
+    },
+    {
+      "drop_rate": 0.1,
+      "polling": false,
+      "n": 100,
+      "stale_final": 10,
+      "stale_pct": 10.0,
+      "convergence_s": null,
+      "curve": [
+        [
+          0.01,
+          13
+        ],
+        [
+          0.51,
+          10
+        ],
+        [
+          1.02,
+          10
+        ],
+        [
+          1.53,
+          10
+        ],
+        [
+          2.03,
+          10
+        ],
+        [
+          2.54,
+          10
+        ],
+        [
+          3.04,
+          10
+        ],
+        [
+          3.55,
+          10
+        ],
+        [
+          4.06,
+          10
+        ],
+        [
+          4.56,
+          10
+        ],
+        [
+          5.07,
+          10
+        ],
+        [
+          5.58,
+          10
+        ],
+        [
+          6.08,
+          10
+        ],
+        [
+          6.59,
+          10
+        ],
+        [
+          7.09,
+          10
+        ],
+        [
+          7.6,
+          10
+        ],
+        [
+          8.11,
+          10
+        ],
+        [
+          8.61,
+          10
+        ],
+        [
+          9.12,
+          10
+        ],
+        [
+          9.63,
+          10
+        ],
+        [
+          10.13,
+          10
+        ],
+        [
+          10.64,
+          10
+        ],
+        [
+          11.14,
+          10
+        ],
+        [
+          11.65,
+          10
+        ]
+      ],
+      "webhooks_dropped": 49,
+      "webhooks_sent": 351,
+      "crm_metrics": {
+        "events_ignored_duplicate": 75,
+        "events_ignored_regression": 11,
+        "events_updated": 265,
+        "webhooks_received": 351
+      }
+    },
+    {
+      "drop_rate": 0.1,
+      "polling": true,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 1.02,
+      "curve": [
+        [
+          0.01,
+          23
+        ],
+        [
+          0.51,
+          14
+        ],
+        [
+          1.02,
+          0
+        ]
+      ],
+      "webhooks_dropped": 42,
+      "webhooks_sent": 358,
+      "crm_metrics": {
+        "events_ignored_duplicate": 85,
+        "events_ignored_regression": 11,
+        "events_updated": 262,
+        "poll_api_calls": 14,
+        "poll_runs": 2,
+        "poll_updates": 14,
+        "webhooks_received": 358
+      }
+    },
+    {
+      "drop_rate": 0.3,
+      "polling": false,
+      "n": 100,
+      "stale_final": 27,
+      "stale_pct": 27.0,
+      "convergence_s": null,
+      "curve": [
+        [
+          0.0,
+          39
+        ],
+        [
+          0.51,
+          28
+        ],
+        [
+          1.02,
+          27
+        ],
+        [
+          1.52,
+          27
+        ],
+        [
+          2.03,
+          27
+        ],
+        [
+          2.53,
+          27
+        ],
+        [
+          3.04,
+          27
+        ],
+        [
+          3.54,
+          27
+        ],
+        [
+          4.05,
+          27
+        ],
+        [
+          4.56,
+          27
+        ],
+        [
+          5.06,
+          27
+        ],
+        [
+          5.57,
+          27
+        ],
+        [
+          6.08,
+          27
+        ],
+        [
+          6.58,
+          27
+        ],
+        [
+          7.09,
+          27
+        ],
+        [
+          7.59,
+          27
+        ],
+        [
+          8.1,
+          27
+        ],
+        [
+          8.6,
+          27
+        ],
+        [
+          9.11,
+          27
+        ],
+        [
+          9.62,
+          27
+        ],
+        [
+          10.12,
+          27
+        ],
+        [
+          10.63,
+          27
+        ],
+        [
+          11.13,
+          27
+        ],
+        [
+          11.64,
+          27
+        ]
+      ],
+      "webhooks_dropped": 116,
+      "webhooks_sent": 284,
+      "crm_metrics": {
+        "events_ignored_duplicate": 66,
+        "events_ignored_regression": 5,
+        "events_updated": 213,
+        "webhooks_received": 284
+      }
+    },
+    {
+      "drop_rate": 0.3,
+      "polling": true,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 2.03,
+      "curve": [
+        [
+          0.0,
+          38
+        ],
+        [
+          0.51,
+          36
+        ],
+        [
+          1.02,
+          36
+        ],
+        [
+          1.52,
+          36
+        ],
+        [
+          2.03,
+          0
+        ]
+      ],
+      "webhooks_dropped": 132,
+      "webhooks_sent": 268,
+      "crm_metrics": {
+        "events_ignored_duplicate": 55,
+        "events_ignored_regression": 11,
+        "events_updated": 202,
+        "poll_api_calls": 36,
+        "poll_runs": 2,
+        "poll_updates": 36,
+        "webhooks_received": 268
+      }
+    },
+    {
+      "drop_rate": 0.5,
+      "polling": false,
+      "n": 100,
+      "stale_final": 44,
+      "stale_pct": 44.0,
+      "convergence_s": null,
+      "curve": [
+        [
+          0.01,
+          46
+        ],
+        [
+          0.51,
+          44
+        ],
+        [
+          1.02,
+          44
+        ],
+        [
+          1.52,
+          44
+        ],
+        [
+          2.03,
+          44
+        ],
+        [
+          2.54,
+          44
+        ],
+        [
+          3.04,
+          44
+        ],
+        [
+          3.55,
+          44
+        ],
+        [
+          4.06,
+          44
+        ],
+        [
+          4.56,
+          44
+        ],
+        [
+          5.07,
+          44
+        ],
+        [
+          5.57,
+          44
+        ],
+        [
+          6.08,
+          44
+        ],
+        [
+          6.59,
+          44
+        ],
+        [
+          7.09,
+          44
+        ],
+        [
+          7.6,
+          44
+        ],
+        [
+          8.1,
+          44
+        ],
+        [
+          8.61,
+          44
+        ],
+        [
+          9.11,
+          44
+        ],
+        [
+          9.62,
+          44
+        ],
+        [
+          10.13,
+          44
+        ],
+        [
+          10.63,
+          44
+        ],
+        [
+          11.14,
+          44
+        ],
+        [
+          11.64,
+          44
+        ]
+      ],
+      "webhooks_dropped": 193,
+      "webhooks_sent": 207,
+      "crm_metrics": {
+        "events_ignored_duplicate": 48,
+        "events_ignored_regression": 2,
+        "events_updated": 157,
+        "webhooks_received": 207
+      }
+    },
+    {
+      "drop_rate": 0.5,
+      "polling": true,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 2.03,
+      "curve": [
+        [
+          0.01,
+          52
+        ],
+        [
+          0.52,
+          46
+        ],
+        [
+          1.02,
+          46
+        ],
+        [
+          1.53,
+          46
+        ],
+        [
+          2.03,
+          0
+        ]
+      ],
+      "webhooks_dropped": 198,
+      "webhooks_sent": 202,
+      "crm_metrics": {
+        "events_ignored_duplicate": 54,
+        "events_ignored_regression": 1,
+        "events_updated": 147,
+        "poll_api_calls": 46,
+        "poll_runs": 2,
+        "poll_updates": 46,
+        "webhooks_received": 202
+      }
+    }
+  ],
+  "E2": {
+    "forjado": 403,
+    "conta_errada": 400,
+    "valido": 202
+  },
+  "E3": {
+    "antes": "delivered",
+    "callback_atrasado": "sent",
+    "depois": "delivered",
+    "regrediu": false
+  },
+  "E4": [
+    {
+      "drop_rate": 0.0,
+      "polling": false,
+      "n": 100,
+      "stale_final": 8,
+      "stale_pct": 8.0,
+      "convergence_s": null,
+      "webhooks_dropped": 0,
+      "webhooks_sent": 400,
+      "crm_metrics": {
+        "events_discarded": 37,
+        "events_ignored_duplicate": 80,
+        "events_ignored_regression": 13,
+        "events_retried": 129,
+        "events_updated": 270,
+        "webhooks_received": 400
+      }
+    },
+    {
+      "drop_rate": 0.0,
+      "polling": true,
+      "n": 100,
+      "stale_final": 0,
+      "stale_pct": 0.0,
+      "convergence_s": 3.55,
+      "webhooks_dropped": 0,
+      "webhooks_sent": 400,
+      "crm_metrics": {
+        "events_discarded": 28,
+        "events_ignored_duplicate": 80,
+        "events_ignored_regression": 13,
+        "events_retried": 122,
+        "events_updated": 279,
+        "poll_api_calls": 7,
+        "poll_runs": 3,
+        "poll_updates": 7,
+        "webhooks_received": 400
+      }
+    }
+  ],
+  "E5": {
+    "alertas": 3,
+    "exemplo": "ALERTA: 11s sem sincronizar status (10 mensagens pendentes)"
+  }
+}
