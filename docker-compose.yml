@@ -1,0 +1,39 @@
+services:
+  redis:                      # [2] canal de eventos de status
+    image: redis:7-alpine
+    container_name: wh-redis
+
+  provider:                   # provedor de mensagens simulado (papel da Twilio)
+    build: ./provider
+    container_name: wh-provider
+    environment:
+      WEBHOOK_URL: http://crm:5000/webhook/status
+      ACCOUNT_SID: AC-redes-convergentes
+      AUTH_TOKEN: segredo-compartilhado
+      DROP_RATE: "0"          # % de webhooks perdidos (0 a 1)
+      JITTER: "0.6"           # atraso aleatório -> webhooks fora de ordem
+    ports:
+      - "5001:5001"
+
+  crm:                        # receptor com os dois caminhos (webhook + polling)
+    build: ./crm
+    container_name: wh-crm
+    depends_on: [redis, provider]
+    environment:
+      REDIS_HOST: redis
+      PROVIDER_URL: http://provider:5001
+      PUBLIC_WEBHOOK_URL: http://crm:5000/webhook/status
+      ACCOUNT_SID: AC-redes-convergentes
+      AUTH_TOKEN: segredo-compartilhado
+      POLLING_ENABLED: "1"    # 0 = só webhook | 1 = dois caminhos
+      POLL_INTERVAL: "3"      # artigo: 3-5 min  (aqui em segundos)
+      POLL_WINDOW: "3"
+      GRACE: "10"             # artigo: 10-15 min (aqui em segundos)
+      DB_PATH: /data/crm.db
+    volumes:
+      - crm-data:/data
+    ports:
+      - "5000:5000"
+
+volumes:
+  crm-data:
